@@ -1,8 +1,9 @@
 """FinnSol backend - Attendance & shift check-in sync service.
 
-Access code: `Naantali` is the shared workspace code. On verify we return a
-bearer token which the client sends on /sync requests. Sync uses last-write-wins
-on updatedAt per record, with soft-deletes carried via a `deleted` flag.
+The shared workspace access code is read from the FINNSOL_ACCESS_CODE env var.
+On verify we return a bearer token which the client sends on /sync requests.
+Sync uses last-write-wins on updatedAt per record, with soft-deletes carried
+via a `deleted` flag.
 """
 from __future__ import annotations
 
