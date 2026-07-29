@@ -1,24 +1,28 @@
 {
   "expo": {
-    "name": "frontend",
-    "slug": "frontend",
+    "name": "FinnSol",
+    "slug": "finnsol",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "frontend",
-    "userInterfaceStyle": "automatic",
+    "scheme": "finnsol",
+    "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.emergent.finnsolcheckin.hfuumw"
+      "bundleIdentifier": "com.emergent.finnsolcheckin.hfuumw",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Scan ID cards to sign people in"
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#000000"
+        "backgroundColor": "#111111"
       },
       "edgeToEdgeEnabled": true,
-      "package": "com.emergent.finnsolcheckin.hfuumw"
+      "package": "com.emergent.finnsolcheckin.hfuumw",
+      "permissions": ["CAMERA"]
     },
     "web": {
       "bundler": "metro",
@@ -28,12 +32,18 @@
     "plugins": [
       "expo-router",
       [
+        "expo-camera",
+        {
+          "cameraPermission": "Scan ID cards to sign people in"
+        }
+      ],
+      [
         "expo-splash-screen",
         {
           "image": "./assets/images/splash-image.png",
           "imageWidth": 200,
           "resizeMode": "contain",
-          "backgroundColor": "#000000"
+          "backgroundColor": "#111111"
         }
       ]
     ],

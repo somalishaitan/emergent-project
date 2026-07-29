@@ -1,0 +1,38 @@
+{
+  "summary": "FinnSol backend tested end-to-end via public EXPO_PUBLIC_BACKEND_URL. All 14 pytest tests passed covering health, access-code auth (200/401), bearer-token guard on /sync and /sync/pull, default 'Finnsirius' shift seeding, empty-payload sync, last-write-wins on persons (with reject-older-update), signin persistence, soft-delete flag persistence for shifts, no MongoDB _id leakage, and multi-device concurrency (two tokens see each other's data).",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/sync (no auth)", "issue": "Returns 401 with detail 'Missing token' - correct, but FastAPI validates the body first only if header check passes; behavior is consistent with require_token dependency. No fix needed."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [],
+    "react_native_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_finnsol_backend.py",
+    "/app/backend/tests/conftest.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "In-memory _TOKENS dict means tokens invalidate on backend restart (documented in test_credentials.md as expected). Consider persistence if HA/multi-instance is a future goal.",
+    "LWW compares ISO strings lexicographically via `updatedAt > existing.updatedAt`. Works because all timestamps are UTC-normalized ISO-8601 with timezone offset in server code, but if a client sends a naive/local ISO string the comparison could misorder. Consider parsing to datetime for robustness.",
+    "@app.on_event('startup')/'shutdown' are deprecated in FastAPI in favor of lifespan handlers - not a bug, but future warning.",
+    "CORS allow_origins=['*'] together with allow_credentials=True is ignored by browsers per spec. Since this API uses bearer tokens (no cookies), it works, but is technically inconsistent.",
+    "_merge_collection uses .to_list(length=100000); acceptable for MVP scale but a hard ceiling."
+  ],
+  "updated_files": [
+    "/app/backend/tests/conftest.py (new)",
+    "/app/backend/tests/test_finnsol_backend.py (new)"
+  ],
+  "success_rate": {"backend": "100% (14/14)", "frontend": "not tested (backend-only request)"},
+  "seed_data_creation": "Tests create records prefixed with TEST_ (persons, shifts, signins). Not cleaned up to keep tests idempotent; safe because IDs are UUID-suffixed and default 'Finnsirius' shift is untouched.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Backend fully green. For future frontend testing use EXPO_PUBLIC_BACKEND_URL from /app/frontend/.env; access code 'Naantali' on lock screen (testIDs: access-code-input, unlock-btn). Bearer token flow verified. Default shift id 'shift-finnsirius-default' name 'Finnsirius' is guaranteed seeded on startup.",
+  "rca_of_issue": "N/A - no failures."
+}
