@@ -1,0 +1,156 @@
+{
+  "app_name": "FinnSol",
+  "personality": "5 Brutalist Mobile",
+  "personality_one_liner": "A stark, high-contrast, industrial command center built for speed, operational clarity, and high-visibility scanning.",
+  "color": {
+    "surface": "#FFFFFF",
+    "onSurface": "#111111",
+    "surfaceSecondary": "#F5F5F5",
+    "onSurfaceSecondary": "#111111",
+    "surfaceTertiary": "#E0E0E0",
+    "onSurfaceTertiary": "#444444",
+    "surfaceInverse": "#111111",
+    "onSurfaceInverse": "#FFFFFF",
+    "brand": "#FF4500",
+    "brandPrimary": "#FF4500",
+    "onBrandPrimary": "#FFFFFF",
+    "brandSecondary": "#111111",
+    "onBrandSecondary": "#FFFFFF",
+    "brandTertiary": "#FFEAE3",
+    "onBrandTertiary": "#FF4500",
+    "success": "#0B8A00",
+    "onSuccess": "#FFFFFF",
+    "warning": "#FFB800",
+    "onWarning": "#111111",
+    "error": "#E60000",
+    "onError": "#FFFFFF",
+    "info": "#4A4A4A",
+    "onInfo": "#FFFFFF",
+    "border": "#E0E0E0",
+    "borderStrong": "#111111",
+    "divider": "#E0E0E0"
+  },
+  "typography": {
+    "displayFontFamily": "Space Grotesk",
+    "textFontFamily": "IBM Plex Sans",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
+  },
+  "spacing": {
+    "rule": "Use tight grids, exposed structure, and edge-to-edge components. Hard alignment, no floating or centered softness.",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 0,
+    "md": 0,
+    "lg": 0,
+    "pill": 0
+  },
+  "shadow_tier": "0",
+  "navigation": "bottom_tabs",
+  "icon_set": "Phosphor",
+  "glassmorphism": {
+    "enabled": "false",
+    "do's": [],
+    "dont's": [
+      "No blur on tab bars or headers",
+      "No frosted glass layers",
+      "No soft transparency on cards"
+    ]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "none",
+      "android": "none",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "none",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "screens": [
+    {
+      "name": "Lock Screen",
+      "purpose": "A secure, high-contrast entry point restricting unauthorized access to the attendance tool.",
+      "states": {
+        "loading": "Centered mono spinner",
+        "empty": "N/A",
+        "error": "Hard red border around input with text 'Invalid Code. Retry.'"
+      },
+      "layout": "Full-bleed background image with heavy top-down gradient scrim. Large brutalist typography for 'FinnSol' title. A stark, rectangular white input box for the access code and a full-width industrial orange primary CTA pinned above the keyboard. No rounded corners."
+    },
+    {
+      "name": "Home Dashboard",
+      "purpose": "Provides an immediate operational overview: active shift, sync status, and total signed-in counts.",
+      "states": {
+        "loading": "Rigid structural skeletons",
+        "empty": "Zero counts, stark 'No Active Shift' banner",
+        "error": "Error banner pinned below header"
+      },
+      "layout": "Grid-based brutalist dashboard. Top header shows explicit sync status (Synced/Offline/Syncing) using a colored dot and mono text. 2-column grid for metrics (e.g., 'Total Today', 'Current Shift') using oversized typography. Large, stark 'Start Scanning' button. Thick 2pt borders separate the structural blocks."
+    },
+    {
+      "name": "Scan",
+      "purpose": "The core tool for rapid ID scanning, emphasizing precision and immediate feedback.",
+      "states": {
+        "loading": "Camera initializing state",
+        "empty": "N/A",
+        "error": "Camera permission denied fallback with manual entry option."
+      },
+      "layout": "Full-screen camera feed overlay. A semi-transparent dark scrim (surfaceInverse at 80% opacity) covers the screen, leaving a clear rectangular finder frame in the center. The finder uses thick corner brackets. At the top edge: current shift label in a rigid chip. At the bottom: Torch toggle and manual entry button."
+    },
+    {
+      "name": "Signed In List",
+      "purpose": "A live, searchable roster of currently active personnel.",
+      "states": {
+        "loading": "Skeleton rows",
+        "empty": "Warehouse interior photo with a stark 'No personnel currently signed in' label.",
+        "error": "Full-width error block with a retry button."
+      },
+      "layout": "High-density list with edge-to-edge horizontal dividers. A sticky search/filter bar pinned at the top. Each list item uses mono typography for the ID number and timestamp. A hard-edged 'Sign Out' ghost button aligns to the right edge. No padding around list rows, just thick dividers."
+    },
+    {
+      "name": "Records",
+      "purpose": "Historical data log with export capabilities.",
+      "states": {
+        "loading": "Skeleton rows",
+        "empty": "No records for selected date.",
+        "error": "Failed to load records."
+      },
+      "layout": "A structured split-view or sticky top section containing a rigid date picker and shift filter. Below is a dense, spreadsheet-like list view of records. The 'Export Excel' button is permanently pinned at the bottom in a thick bordered container."
+    }
+  ],
+  "images": {
+    "lock_screen_bg": {
+      "url": "https://images.unsplash.com/photo-1578575437130-527eed3abbec?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjV8MHwxfHNlYXJjaHwzfHxzaGlwcGluZyUyMGxvZ2lzdGljcyUyMHBvcnQlMjBjYXJnbyUyMHNoaXB8ZW58MHx8fHwxNzg1MTc2NTQyfDA&ixlib=rb-4.1.0&q=85",
+      "alt": "Industrial cargo ship docked at a port"
+    },
+    "empty_warehouse_illustration": {
+      "url": "https://images.pexels.com/photos/236709/pexels-photo-236709.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "alt": "Empty industrial warehouse interior"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Strictly follow the Brutalist Mobile LIGHT guidelines. Use 0 border radius everywhere.",
+    "Implement the UI with stark, high-contrast separation. Use 2pt borderStrong (111111) for framing key sections or primary buttons.",
+    "Do NOT use any blue, purple, or indigo colors. Use the provided Signal Orange (FF4500) as the sole aggressive accent color.",
+    "The Home dashboard should rely heavily on typographic hierarchy. Use JetBrains Mono or similar monospaced system font for all numbers, counts, IDs, and sync statuses.",
+    "For the Scanner overlay: use a full-screen camera view from expo-camera, place an absolute positioned scrim with a transparent cutout, and ensure torch controls are easily thumb-accessible.",
+    "Every tap on primary actions (Scan, Sign Out, Add Shift) MUST trigger haptic feedback. This is a high-speed operational tool.",
+    "Ensure 'Export Excel' in Records is highly visible, likely sticky at the bottom.",
+    "All text on top of images (e.g., Lock Screen) must have a top-to-bottom gradient scrim using surfaceInverse to ensure WCAG AA readability."
+  ]
+}
