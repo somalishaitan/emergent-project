@@ -23,8 +23,8 @@ ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / ".env")
 
 MONGO_URL = os.environ["MONGO_URL"]
-DB_NAME = os.environ.get("DB_NAME", "finnsol")
-ACCESS_CODE = os.environ.get("FINNSOL_ACCESS_CODE", "Naantali")
+DB_NAME = os.environ["DB_NAME"]
+ACCESS_CODE = os.environ["FINNSOL_ACCESS_CODE"]
 
 client = AsyncIOMotorClient(MONGO_URL)
 db = client[DB_NAME]
